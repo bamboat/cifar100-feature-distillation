@@ -1,0 +1,8 @@
+PyYAML>=6.0
+numpy>=1.23
+matplotlib>=3.6
+tqdm>=4.64
+# Install PyTorch and torchvision matching your CUDA/CPU environment:
+# https://pytorch.org/get-started/locally/
+torch>=2.0
+torchvision>=0.15

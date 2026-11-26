@@ -1,0 +1,69 @@
+experiment:
+  member: member_a
+  seed: 42
+dataset:
+  name: CIFAR100
+  data_root: data
+  num_classes: 100
+  image_size: 32
+  mean:
+  - 0.5071
+  - 0.4867
+  - 0.4408
+  std:
+  - 0.2675
+  - 0.2565
+  - 0.2761
+  random_crop_padding: 4
+  horizontal_flip: true
+  val_size: 5000
+  split_seed: 42
+  split_file: splits/cifar100_seed42_val5000.json
+  num_workers: 4
+  pin_memory: true
+  train_batch_size: 128
+  eval_batch_size: 256
+model:
+  family: cifar_resnet
+  num_classes: 100
+  stem: conv3x3_stride1
+  remove_maxpool: true
+train:
+  epochs: 200
+  optimizer: sgd
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0005
+  nesterov: false
+  scheduler: cosine
+  eta_min: 0.0
+  drop_last: false
+  deterministic: true
+kd:
+  temperature: 4.0
+  alpha: 0.5
+dkd:
+  temperature: 4.0
+  alpha: 1.0
+  beta: 8.0
+  ce_weight: 1.0
+eval:
+  select_by: val_top1
+  tie_break: keep_earlier
+  flops_tool: torch.utils.flop_counter.FlopCounterMode
+  latency_batch_size: 1
+  latency_warmup: 100
+  latency_repeats: 1000
+output:
+  root: results
+b:
+  method: fitnet
+  layer_pairs: layer1:layer1
+  projection: conv1x1
+  feature_weight: 0.1
+  teacher_ckpt: results/member_b/inputs/teacher_r34.pth
+debug: false
+max_steps: null
+device: cuda
+experiment_id: fitnet_layer1-layer1_conv1x1_w0.1_s42
+teacher_hash: e902b5cf0543807aa4f3244c6f207c4cacfafa7787717225f82aa601af4b8735

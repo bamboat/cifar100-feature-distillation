@@ -1,0 +1,41 @@
+{
+  "experiment_id": "at_layer4-layer4_none_w10_s42",
+  "dataset": "CIFAR100",
+  "teacher": "ResNet34",
+  "student": "ResNet18",
+  "method": "AT",
+  "seed": 42,
+  "epochs": 200,
+  "batch_size": 128,
+  "temperature": null,
+  "alpha": null,
+  "best_epoch": 197,
+  "top1_acc": 77.95,
+  "latency_ms": null,
+  "params": 11220132,
+  "params_m": 11.220132,
+  "macs": 555468800.0,
+  "flops": 1110937600,
+  "flops_g": 1.1109376,
+  "flops_tool": "torch.utils.flop_counter.FlopCounterMode",
+  "flops_tool_version": "2.5.1+cu124",
+  "flops_convention": "FlopCounterMode 把一次乘和一次加各记为 1 FLOP；卷积/全连接的一次乘加等于 2 FLOPs。这里的 flops 已经是 FLOPs，不是 MAC。",
+  "input_shape": [
+    1,
+    3,
+    32,
+    32
+  ],
+  "public_hierarchical_sum_flops": 5559988224,
+  "aggregation": "get_total_flops(): Global only; public sum double counts nested modules",
+  "best_val_top1": 78.6,
+  "teacher_hash": "e902b5cf0543807aa4f3244c6f207c4cacfafa7787717225f82aa601af4b8735",
+  "feature_config": {
+    "method": "at",
+    "layer_pairs": "layer4:layer4",
+    "projection": "conv1x1",
+    "feature_weight": 10.0,
+    "teacher_ckpt": "results/member_b/inputs/teacher_r34.pth"
+  },
+  "debug": false
+}

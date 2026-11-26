@@ -1,0 +1,38 @@
+# Standalone configuration for CIFAR-100 Feature Distillation (FitNets & Attention Transfer)
+
+experiment:
+  seed: 42
+
+dataset:
+  name: CIFAR100
+  data_root: data
+  num_classes: 100
+  image_size: 32
+  mean: [0.5071, 0.4867, 0.4408]
+  std: [0.2675, 0.2565, 0.2761]
+  random_crop_padding: 4
+  horizontal_flip: true
+  val_size: 5000
+  split_seed: 42
+  num_workers: 4
+  pin_memory: true
+  train_batch_size: 128
+  eval_batch_size: 256
+
+train:
+  epochs: 200
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0005
+  nesterov: false
+  eta_min: 0.0
+  deterministic: true
+
+distillation:
+  method: fitnet
+  layer_pairs: layer3:layer3
+  projection: conv1x1
+  feature_weight: 1.0
+  teacher_ckpt: ""
+  fitnet_weights: [0.1, 1.0, 10.0]
+  at_weights: [1.0, 10.0, 100.0]
